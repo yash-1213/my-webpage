@@ -1,9 +1,103 @@
 <html>
+
 <head>
     <title>My First Page</title>
 </head>
+<style>
+    .p-div {
+        height: 100%;
+        display: flex;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        background-color: lavender;
+    }
+
+    .heart-bg {
+        background-image: url("data:image/svg+xml;utf8,\<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>\<path fill='red' d='M50 82 L20 52 A18 18 0 1 1 50 32 A18 18 0 1 1 80 52 Z'/>\</svg>");
+        background-size: 80px 80px;
+        opacity: 0.7;
+    }
+
+    .inner-div {
+        border: 1px solid #80808021;
+        padding: 20px;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    h2 {
+        font-size: xxx-large;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        transition: color 0.3s ease, text-shadow 0.3s ease;
+        animation: colorchange 1.5s infinite alternate;
+    }
+
+    @keyframes colorchange {
+        0% {
+            color: rgb(255, 0, 0);
+        }
+
+        20% {
+            color: rgb(60, 179, 113);
+        }
+
+        40% {
+            color: rgb(255, 165, 0);
+        }
+
+        60% {
+            color: rgb(106, 90, 205);
+        }
+
+        80% {
+            color: rgb(238, 130, 238);
+        }
+
+        100% {
+            color: rgb(0, 0, 255);
+        }
+    }
+
+    button.btn-yes {
+        background: darkseagreen;
+        border: none;
+        border-radius: 3px;
+        padding: 5px 20px;
+        font-size: 20px;
+        cursor: pointer;
+        margin-right: 20px;
+    }
+
+    button.btn-yes:hover {
+        background-color: lightseagreen;
+    }
+
+    button.btn-no {
+        border-radius: 3px;
+        padding: 5px 20px;
+        font-size: 20px;
+        border-width: 1px;
+    }
+</style>
+
 <body>
-    <h1>Hello World 🌍</h1>
-    <p>This is my public webpage.</p>
+    <div class="p-div heart-bg">
+        <div class="inner-div">
+            <h2>Will you be my Valentine?</h2>
+            <div class="act-btn">
+                <button class="btn-yes" onclick="successClick()">Yes</button>
+                <button class="btn-no" disabled>No</button>
+            </div>
+        </div>
+    </div>
 </body>
+
+<script>
+    function successClick() {
+        alert("She said Yes!! Hurayyyy!");
+        window.location = "https://www.google.com/";
+    }
+</script>
+
 </html>
